@@ -796,6 +796,17 @@ struct SettingsView: View {
                 .panel(cornerRadius: Theme.radius(18))
             }
 
+            SettingsSection(title: "Menu bar") {
+                toggleRow(
+                    icon: "menubar.rectangle",
+                    tint: Theme.accent,
+                    title: "Show seconds",
+                    caption: "Otherwise it shows minutes until the last one, which uses less power.",
+                    isOn: $model.menuBarShowsSeconds
+                )
+                .panel(cornerRadius: Theme.radius(18))
+            }
+
             SettingsSection(title: "Mini timer") {
                 toggleRow(
                     icon: "pip",

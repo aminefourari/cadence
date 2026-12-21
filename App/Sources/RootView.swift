@@ -20,25 +20,17 @@ struct RootView: View {
 
                 ZStack {
                     FocusView()
-                        .opacity(model.selectedTab == .focus ? 1 : 0)
-                        .allowsHitTesting(model.selectedTab == .focus)
-                        .accessibilityHidden(model.selectedTab != .focus)
+                        .page(visible: model.selectedTab == .focus)
 
                     TasksView()
-                        .opacity(model.selectedTab == .tasks ? 1 : 0)
-                        .allowsHitTesting(model.selectedTab == .tasks)
-                        .accessibilityHidden(model.selectedTab != .tasks)
+                        .page(visible: model.selectedTab == .tasks)
 
                     HistoryView()
-                        .opacity(model.selectedTab == .history ? 1 : 0)
-                        .allowsHitTesting(model.selectedTab == .history)
-                        .accessibilityHidden(model.selectedTab != .history)
+                        .page(visible: model.selectedTab == .history)
 
                     if visitedMusic {
                         MusicView()
-                            .opacity(model.selectedTab == .music ? 1 : 0)
-                            .allowsHitTesting(model.selectedTab == .music)
-                            .accessibilityHidden(model.selectedTab != .music)
+                            .page(visible: model.selectedTab == .music)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -106,6 +98,7 @@ struct RootView: View {
         }
         .frame(minWidth: 980, minHeight: 720)
         .background(WindowConfigurator())
+        .pausesAnimationsWhenWindowHidden()
         .preferredColorScheme(model.colorScheme)
         .environment(\.themeMode, model.themeMode)
         .sheet(isPresented: $model.showSettings) {
@@ -145,5 +138,15 @@ struct RootView: View {
         .animation(.easeInOut(duration: 0.28), value: model.appearanceMode)
         .animation(.easeInOut(duration: 0.35), value: model.backgroundStyle)
         .animation(.easeInOut(duration: 0.22), value: model.selectedTab)
+    }
+}
+
+private extension View {
+    /// Pages stay mounted to keep their state; a hidden one is inert and stops animating.
+    func page(visible: Bool) -> some View {
+        opacity(visible ? 1 : 0)
+            .allowsHitTesting(visible)
+            .accessibilityHidden(!visible)
+            .transformEnvironment(\.animationsPaused) { $0 = $0 || !visible }
     }
 }

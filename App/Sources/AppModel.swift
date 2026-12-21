@@ -13,7 +13,10 @@ final class AppModel: ObservableObject {
     private(set) static weak var shared: AppModel?
 
     @Published var selectedTab: AppTab = .focus
-    @Published private(set) var timer: TimerState = .placeholder
+    @Published private(set) var timer: TimerState = .placeholder {
+        didSet { menuBar.update(timer: timer, showsSeconds: menuBarShowsSeconds) }
+    }
+    let menuBar = MenuBarState()
     @Published private(set) var tasks: [TaskItem] = [] {
         didSet { syncDeadlineReminders() }
     }
@@ -39,12 +42,14 @@ final class AppModel: ObservableObject {
         didSet {
             Theme.mode = themeMode
             UserDefaults.standard.set(themeMode.rawValue, forKey: Self.themeKey)
+            publishWidgetSnapshot()
         }
     }
     @Published var appearanceMode: AppAppearance {
         didSet {
             Theme.appearance = appearanceMode
             UserDefaults.standard.set(appearanceMode.rawValue, forKey: Self.appearanceKey)
+            publishWidgetSnapshot()
         }
     }
     @Published var backgroundStyle: AppBackgroundStyle {
@@ -109,6 +114,13 @@ final class AppModel: ObservableObject {
             MiniTimerController.shared.setVisible(miniTimerVisible, model: self)
         }
     }
+    /// Off by default: a menu bar item that changes every second makes macOS redraw it every second.
+    @Published var menuBarShowsSeconds: Bool {
+        didSet {
+            UserDefaults.standard.set(menuBarShowsSeconds, forKey: Self.menuBarSecondsKey)
+            menuBar.update(timer: timer, showsSeconds: menuBarShowsSeconds)
+        }
+    }
     /// Comma-separated app names that trigger a nudge during focus.
     @Published var distractingApps: String {
         didSet {
@@ -132,6 +144,7 @@ final class AppModel: ObservableObject {
     private static let pauseWhenAwayKey = "cadence.pauseWhenAway"
     private static let awayMinutesKey = "cadence.awayMinutes"
     private static let hotKeysKey = "cadence.globalHotKeys"
+    private static let menuBarSecondsKey = "cadence.menuBarShowsSeconds"
     private static let miniTimerKey = "cadence.miniTimer"
     static let defaultDistractingApps = "Messages, Slack, Discord, Mail, WhatsApp, Telegram"
     private static let themeKey = "cadence.theme"
@@ -177,6 +190,7 @@ final class AppModel: ObservableObject {
         awayMinutes = defaults.object(forKey: Self.awayMinutesKey) as? Int ?? 10
         globalHotKeysEnabled = defaults.object(forKey: Self.hotKeysKey) as? Bool ?? true
         miniTimerVisible = defaults.bool(forKey: Self.miniTimerKey)
+        menuBarShowsSeconds = defaults.bool(forKey: Self.menuBarSecondsKey)
 
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -1295,7 +1309,11 @@ final class AppModel: ObservableObject {
             dailyTargetMinutes: dailyTargetMinutes,
             weekMinutes: week.focusMinutes,
             weeklyTargetMinutes: week.targetMinutes,
-            nextBlockTitle: plan.blocks.first { $0.kind.isFocus && $0.taskId != timer.activeTaskId }?.taskTitle
+            nextBlockTitle: plan.blocks.first { $0.kind.isFocus && $0.taskId != timer.activeTaskId }?.taskTitle,
+            totalSeconds: timer.totalMs / 1000,
+            weekDayMinutes: week.days.map(\.minutes),
+            theme: themeMode.rawValue,
+            appearance: appearanceMode == .system ? nil : appearanceMode.rawValue
         )
         guard snapshot != lastWidgetSnapshot else { return }
         lastWidgetSnapshot = snapshot
