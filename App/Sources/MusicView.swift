@@ -619,8 +619,7 @@ struct PlayerEqualizer: View {
     let color: Color
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: !active)) { context in
-            let time = context.date.timeIntervalSinceReferenceDate
+        AmbientTimeline(fps: 20, paused: !active) { time in
             HStack(alignment: .bottom, spacing: Theme.s(2)) {
                 ForEach(0..<4, id: \.self) { index in
                     let wave = abs(sin(time * 2.1 + Double(index) * 0.9))

@@ -1,270 +1,6 @@
 import AppKit
 import SwiftUI
 
-struct ThemePalette {
-    let ink: Color
-    let inkDeep: Color
-    let surface: Color
-    let surfaceHigh: Color
-    let backgroundEnd: Color
-    let cream: Color
-    let muted: Color
-    let mutedDim: Color
-    let accent: Color
-    let accentLight: Color
-    let amber: Color
-    let mint: Color
-    let sky: Color
-    let danger: Color
-    let hairline: Color
-    let panelFill: Color
-    let onAccent: Color
-    let controlFill: Color
-    let controlFillHover: Color
-    let controlStroke: Color
-    let strongFill: Color
-    let shadow: Color
-    let imageVeil: Color
-
-    static let dynamic = ThemePalette(
-        ink: Color(hex: 0x12100D),
-        inkDeep: Color(hex: 0x0C0B09),
-        surface: Color(hex: 0x1B1712),
-        surfaceHigh: Color(hex: 0x26201A),
-        backgroundEnd: Color(hex: 0x17130F),
-        cream: Color(hex: 0xF6EEE1),
-        muted: Color(hex: 0xA99D8D),
-        mutedDim: Color(hex: 0x70665A),
-        accent: Color(hex: 0xF36F4D),
-        accentLight: Color(hex: 0xFFA57F),
-        amber: Color(hex: 0xE7BE6B),
-        mint: Color(hex: 0x9DC9A9),
-        sky: Color(hex: 0x91B9D0),
-        danger: Color(hex: 0xE57B65),
-        hairline: Color.white.opacity(0.075),
-        panelFill: Color(hex: 0x1D1813).opacity(0.86),
-        onAccent: Color(hex: 0x12100D),
-        controlFill: Color.white.opacity(0.05),
-        controlFillHover: Color.white.opacity(0.09),
-        controlStroke: Color.white.opacity(0.075),
-        strongFill: Color.white.opacity(0.085),
-        shadow: Color.black.opacity(0.3),
-        imageVeil: Color(hex: 0x0C0B09).opacity(0.72)
-    )
-
-    static let cozy = ThemePalette(
-        ink: Color(hex: 0x23130A),
-        inkDeep: Color(hex: 0x160B05),
-        surface: Color(hex: 0x2E1A0D),
-        surfaceHigh: Color(hex: 0x3D2414),
-        backgroundEnd: Color(hex: 0x33180A),
-        cream: Color(hex: 0xFCEBD2),
-        muted: Color(hex: 0xD2AE88),
-        mutedDim: Color(hex: 0x977353),
-        accent: Color(hex: 0xF28F4A),
-        accentLight: Color(hex: 0xFFC48A),
-        amber: Color(hex: 0xF6C46C),
-        mint: Color(hex: 0xB3C99A),
-        sky: Color(hex: 0xC9B8A6),
-        danger: Color(hex: 0xE07A5F),
-        hairline: Color(hex: 0xFFD9A8).opacity(0.1),
-        panelFill: Color(hex: 0x2A160A).opacity(0.8),
-        onAccent: Color(hex: 0x1E0F06),
-        controlFill: Color(hex: 0xFFD9A8).opacity(0.06),
-        controlFillHover: Color(hex: 0xFFD9A8).opacity(0.11),
-        controlStroke: Color(hex: 0xFFD9A8).opacity(0.1),
-        strongFill: Color(hex: 0xFFD9A8).opacity(0.1),
-        shadow: Color(hex: 0x0A0402).opacity(0.4),
-        imageVeil: Color(hex: 0x160B05).opacity(0.5)
-    )
-
-    static let dynamicLight = ThemePalette(
-        ink: Color(hex: 0xF4EBDD),
-        inkDeep: Color(hex: 0xECE0CF),
-        surface: Color(hex: 0xF8F1E6),
-        surfaceHigh: Color(hex: 0xFFFBF4),
-        backgroundEnd: Color(hex: 0xEADCC9),
-        cream: Color(hex: 0x241C15),
-        muted: Color(hex: 0x6E6154),
-        mutedDim: Color(hex: 0x998A79),
-        accent: Color(hex: 0xD95A3E),
-        accentLight: Color(hex: 0xB8442D),
-        amber: Color(hex: 0x94651C),
-        mint: Color(hex: 0x4E7D5F),
-        sky: Color(hex: 0x4D7287),
-        danger: Color(hex: 0xB84F3D),
-        hairline: Color.black.opacity(0.075),
-        panelFill: Color(hex: 0xFFFAF2).opacity(0.9),
-        onAccent: Color(hex: 0x1B120D),
-        controlFill: Color.black.opacity(0.035),
-        controlFillHover: Color.black.opacity(0.065),
-        controlStroke: Color.black.opacity(0.08),
-        strongFill: Color.black.opacity(0.07),
-        shadow: Color.black.opacity(0.12),
-        imageVeil: Color(hex: 0xF4EBDD).opacity(0.66)
-    )
-
-    static let blossom = ThemePalette(
-        ink: Color(hex: 0x1E1219),
-        inkDeep: Color(hex: 0x150C12),
-        surface: Color(hex: 0x281821),
-        surfaceHigh: Color(hex: 0x35202C),
-        backgroundEnd: Color(hex: 0x25131D),
-        cream: Color(hex: 0xFBE9F0),
-        muted: Color(hex: 0xC9A3B5),
-        mutedDim: Color(hex: 0x8F6A7D),
-        accent: Color(hex: 0xF27BA8),
-        accentLight: Color(hex: 0xFFB3CF),
-        amber: Color(hex: 0xF2C38B),
-        mint: Color(hex: 0xA8D5C2),
-        sky: Color(hex: 0xBBA9EA),
-        danger: Color(hex: 0xE77A8A),
-        hairline: Color.white.opacity(0.08),
-        panelFill: Color(hex: 0x2A1822).opacity(0.88),
-        onAccent: Color(hex: 0x1E1018),
-        controlFill: Color.white.opacity(0.055),
-        controlFillHover: Color.white.opacity(0.1),
-        controlStroke: Color.white.opacity(0.08),
-        strongFill: Color.white.opacity(0.09),
-        shadow: Color.black.opacity(0.3),
-        imageVeil: Color(hex: 0x150C12).opacity(0.72)
-    )
-
-    static let blossomLight = ThemePalette(
-        ink: Color(hex: 0xFBEAF0),
-        inkDeep: Color(hex: 0xF5DDE7),
-        surface: Color(hex: 0xFDF2F6),
-        surfaceHigh: Color(hex: 0xFFF9FB),
-        backgroundEnd: Color(hex: 0xF2D4E1),
-        cream: Color(hex: 0x3A1B2B),
-        muted: Color(hex: 0x84576D),
-        mutedDim: Color(hex: 0xAD8498),
-        accent: Color(hex: 0xDB4F86),
-        accentLight: Color(hex: 0xB8336A),
-        amber: Color(hex: 0x9A6A2A),
-        mint: Color(hex: 0x3F7D66),
-        sky: Color(hex: 0x6D5BB5),
-        danger: Color(hex: 0xC0475C),
-        hairline: Color.black.opacity(0.07),
-        panelFill: Color(hex: 0xFFF7FA).opacity(0.9),
-        onAccent: Color(hex: 0xFFFFFF),
-        controlFill: Color.black.opacity(0.035),
-        controlFillHover: Color.black.opacity(0.065),
-        controlStroke: Color.black.opacity(0.08),
-        strongFill: Color.black.opacity(0.07),
-        shadow: Color(hex: 0x6B2347).opacity(0.12),
-        imageVeil: Color(hex: 0xFBEAF0).opacity(0.66)
-    )
-
-    static func resolve(_ mode: AppThemeMode, light: Bool) -> ThemePalette {
-        switch (mode, light) {
-        case (.dynamic, false): return .dynamic
-        case (.dynamic, true): return .dynamicLight
-        case (.cozy, false): return .cozy
-        case (.cozy, true): return .cozyLight
-        case (.blossom, false): return .blossom
-        case (.blossom, true): return .blossomLight
-        case (.coder, _): return .coder
-        }
-    }
-
-    static let coder = ThemePalette(
-        ink: Color(hex: 0x0B110D),
-        inkDeep: Color(hex: 0x070B08),
-        surface: Color(hex: 0x0F1712),
-        surfaceHigh: Color(hex: 0x16211A),
-        backgroundEnd: Color(hex: 0x0C1610),
-        cream: Color(hex: 0xE3F2E7),
-        muted: Color(hex: 0x8FA898),
-        mutedDim: Color(hex: 0x5A6E61),
-        accent: Color(hex: 0x4ADE80),
-        accentLight: Color(hex: 0x86EFAC),
-        amber: Color(hex: 0xF2C14E),
-        mint: Color(hex: 0x5EEAD4),
-        sky: Color(hex: 0x7DD3FC),
-        danger: Color(hex: 0xFF6B6B),
-        hairline: Color(hex: 0xBBF7D0).opacity(0.08),
-        panelFill: Color(hex: 0x0C130E).opacity(0.82),
-        onAccent: Color(hex: 0x04110A),
-        controlFill: Color(hex: 0xBBF7D0).opacity(0.05),
-        controlFillHover: Color(hex: 0xBBF7D0).opacity(0.1),
-        controlStroke: Color(hex: 0xBBF7D0).opacity(0.08),
-        strongFill: Color(hex: 0xBBF7D0).opacity(0.09),
-        shadow: Color.black.opacity(0.45),
-        imageVeil: Color(hex: 0x070B08).opacity(0.45)
-    )
-
-    static let cozyLight = ThemePalette(
-        ink: Color(hex: 0xF3E7D2),
-        inkDeep: Color(hex: 0xEBDCC4),
-        surface: Color(hex: 0xF8EEDB),
-        surfaceHigh: Color(hex: 0xFFF8EA),
-        backgroundEnd: Color(hex: 0xE6D2B5),
-        cream: Color(hex: 0x2A1D12),
-        muted: Color(hex: 0x765F48),
-        mutedDim: Color(hex: 0x9E8264),
-        accent: Color(hex: 0xC77A2C),
-        accentLight: Color(hex: 0x9A5A1C),
-        amber: Color(hex: 0x93651E),
-        mint: Color(hex: 0x5E7D50),
-        sky: Color(hex: 0x617A8E),
-        danger: Color(hex: 0xAF4D3C),
-        hairline: Color.black.opacity(0.085),
-        panelFill: Color(hex: 0xFFF7E9).opacity(0.9),
-        onAccent: Color(hex: 0x1B120D),
-        controlFill: Color.black.opacity(0.035),
-        controlFillHover: Color.black.opacity(0.07),
-        controlStroke: Color.black.opacity(0.085),
-        strongFill: Color.black.opacity(0.075),
-        shadow: Color.black.opacity(0.14),
-        imageVeil: Color(hex: 0xF3E7D2).opacity(0.68)
-    )
-}
-
-struct ThemeStyle {
-    let fontDesign: Font.Design
-    let typeScale: CGFloat
-    let spacingScale: CGFloat
-    let radiusScale: CGFloat
-
-    static let dynamic = ThemeStyle(
-        fontDesign: .default,
-        typeScale: 1,
-        spacingScale: 1,
-        radiusScale: 1
-    )
-
-    static let cozy = ThemeStyle(
-        fontDesign: .serif,
-        typeScale: 1.035,
-        spacingScale: 1.12,
-        radiusScale: 1.18
-    )
-
-    static let blossom = ThemeStyle(
-        fontDesign: .rounded,
-        typeScale: 1.02,
-        spacingScale: 1.06,
-        radiusScale: 1.4
-    )
-
-    static let coder = ThemeStyle(
-        fontDesign: .monospaced,
-        typeScale: 0.94,
-        spacingScale: 1,
-        radiusScale: 0.75
-    )
-
-    static func resolve(_ mode: AppThemeMode) -> ThemeStyle {
-        switch mode {
-        case .dynamic: return .dynamic
-        case .cozy: return .cozy
-        case .blossom: return .blossom
-        case .coder: return .coder
-        }
-    }
-}
-
 enum Theme {
     static var mode: AppThemeMode = .dynamic
     static var appearance: AppAppearance = .system
@@ -342,15 +78,6 @@ enum Theme {
     static var strongFill: Color { palette.strongFill }
     static var shadow: Color { palette.shadow }
     static var imageVeil: Color { palette.imageVeil }
-}
-
-extension Color {
-    init(hex: UInt32, alpha: Double = 1) {
-        let red = Double((hex >> 16) & 0xFF) / 255
-        let green = Double((hex >> 8) & 0xFF) / 255
-        let blue = Double(hex & 0xFF) / 255
-        self.init(.sRGB, red: red, green: green, blue: blue, opacity: alpha)
-    }
 }
 
 extension PomodoroPhase {
@@ -447,58 +174,64 @@ struct AnimatedBackgroundView: View {
     let scene: AnimatedBackground
     var compact = false
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        // Weather scenes need a smoother frame rate for falling rain.
-        let fps: Double = compact ? 12 : 30
-        TimelineView(.animation(minimumInterval: 1.0 / fps, paused: reduceMotion)) { timeline in
-            let time = timeline.date.timeIntervalSinceReferenceDate
-            ZStack {
-                SceneBase()
-
-                switch scene {
-                case .rainyForest:
-                    ForestScene(time: time, compact: compact, weather: .rain)
-                case .rainyCafe:
-                    CafeRainScene(time: time, compact: compact)
-                case .cityRain:
-                    CityRainScene(time: time, compact: compact)
-                case .snowyForest:
-                    ForestScene(time: time, compact: compact, weather: .snow)
-                }
-            }
+        // The landscape only sways and drifts a few points per second, so it redraws at
+        // 10 fps; falling rain and snow need the full rate and get their own cheap layer.
+        ZStack {
+            layer(.scenery, fps: 10)
+            layer(.weather, fps: compact ? 12 : 30)
         }
         .clipped()
     }
+
+    private func layer(_ part: SceneLayer, fps: Double) -> some View {
+        AmbientTimeline(fps: fps) { time in
+            switch scene {
+            case .rainyForest:
+                ForestScene(layer: part, time: time, compact: compact, weather: .rain)
+            case .rainyCafe:
+                CafeRainScene(layer: part, time: time, compact: compact)
+            case .cityRain:
+                CityRainScene(layer: part, time: time, compact: compact)
+            case .snowyForest:
+                ForestScene(layer: part, time: time, compact: compact, weather: .snow)
+            }
+        }
+    }
 }
 
-private struct SceneBase: View {
-    var body: some View {
-        ZStack {
-            LinearGradient(
-                colors: [Theme.inkDeep, Theme.ink, Theme.backgroundEnd],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+/// Redraws `content` at `fps`, stopping for Reduce Motion and whenever it can't be seen.
+///
+/// Not a `TimelineView`: while one is active, SwiftUI updates the window at the display's
+/// full rate whatever the schedule asks for (a constant ~26% of an M1 core, even at 10 fps).
+struct AmbientTimeline<Content: View>: View {
+    let fps: Double
+    var paused = false
+    @ViewBuilder let content: (Double) -> Content
 
-            RadialGradient(
-                colors: [Theme.surfaceHigh.opacity(Theme.isLight ? 0.42 : 0.17), .clear],
-                center: .topLeading,
-                startRadius: 20,
-                endRadius: 740
-            )
-        }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.animationsPaused) private var animationsPaused
+    @State private var time = Date.timeIntervalSinceReferenceDate
+
+    var body: some View {
+        let stopped = paused || reduceMotion || animationsPaused
+        content(time)
+            .task(id: stopped) {
+                while !stopped && !Task.isCancelled {
+                    let now = Date.timeIntervalSinceReferenceDate
+                    time = now
+                    // Wake on whole multiples of the interval, so timelines share their wake-ups.
+                    let next = ((now * fps).rounded(.down) + 1) / fps
+                    try? await Task.sleep(for: .seconds(next - now), tolerance: .milliseconds(2))
+                }
+            }
     }
 }
 
 /// Cherry petals drifting over the Blossom theme photo.
 private struct PetalFall: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { timeline in
-            let time = timeline.date.timeIntervalSinceReferenceDate
+        AmbientTimeline(fps: 30) { time in
             Canvas { context, size in
                 for index in 0..<28 {
                     let r = { (salt: Double) in fract(sin(Double(index) * 12.9898 + salt * 78.233) * 43758.5453) }
@@ -532,11 +265,8 @@ private struct PetalFall: View {
 
 /// Flickering hearth glow and rising embers over the Cozy theme photo.
 private struct Firelight: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { timeline in
-            let time = timeline.date.timeIntervalSinceReferenceDate
+        AmbientTimeline(fps: 30) { time in
             // Two detuned sines read as an uneven flame rather than a pulse.
             let flicker = 0.8 + 0.12 * sin(time * 7.3) + 0.08 * sin(time * 12.9 + 1.7)
             GeometryReader { geometry in
@@ -600,9 +330,9 @@ private struct CodeScreen: View {
                 corners.map { CGPoint(x: origin.x + $0.x * imageSize.width * scale, y: origin.y + $0.y * imageSize.height * scale) }
             }
 
-            TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion)) { timeline in
+            AmbientTimeline(fps: 20) { now in
                 // Reduce Motion freezes on a finished frame.
-                let time = reduceMotion ? 40 : timeline.date.timeIntervalSinceReferenceDate
+                let time = reduceMotion ? 40 : now
                 ZStack(alignment: .topLeading) {
                     screen(CodeLine.editor, rows: 14, speed: 24, time: time, corners: place(Self.monitor))
                     screen(CodeLine.terminal, rows: 9, speed: 18, time: time + 7, corners: place(Self.laptop))
@@ -980,17 +710,19 @@ struct StatusPill: View {
     var color: Color = Theme.mint
     var pulsing: Bool = false
 
-    @State private var pulse = false
-
     var body: some View {
         HStack(spacing: Theme.s(6)) {
             ZStack {
                 if pulsing {
-                    Circle().fill(color.opacity(0.25))
-                        .frame(width: 14, height: 14)
-                        .scaleEffect(pulse ? 1.5 : 0.8)
-                        .opacity(pulse ? 0 : 0.8)
-                        .animation(.easeOut(duration: 1.6).repeatForever(autoreverses: false), value: pulse)
+                    // Capped frame rate: `repeatForever` would redraw at the display's full rate.
+                    AmbientTimeline(fps: 15) { time in
+                        let progress = time.truncatingRemainder(dividingBy: 1.6) / 1.6
+                        let eased = 1 - (1 - progress) * (1 - progress)
+                        Circle().fill(color.opacity(0.25))
+                            .frame(width: 14, height: 14)
+                            .scaleEffect(0.8 + 0.7 * eased)
+                            .opacity(0.8 * (1 - eased))
+                    }
                 }
                 Circle()
                     .fill(color)
@@ -1011,7 +743,6 @@ struct StatusPill: View {
         .overlay {
             Capsule().strokeBorder(Theme.controlStroke, lineWidth: 1)
         }
-        .onAppear { pulse = true }
     }
 }
 
@@ -1089,6 +820,69 @@ private final class WindowAttachmentView: NSView {
             alpha: 1
         )
         window.minSize = NSSize(width: 940, height: 700)
+    }
+}
+
+private struct AnimationsPausedKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True while a view can't be seen (window hidden or covered, another tab showing).
+    var animationsPaused: Bool {
+        get { self[AnimationsPausedKey.self] }
+        set { self[AnimationsPausedKey.self] = newValue }
+    }
+}
+
+extension View {
+    /// Stops ambient animation below this view while its window is hidden, minimized or fully covered.
+    func pausesAnimationsWhenWindowHidden() -> some View {
+        modifier(WindowVisibilityModifier())
+    }
+}
+
+private struct WindowVisibilityModifier: ViewModifier {
+    @State private var windowVisible = true
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.animationsPaused, !windowVisible)
+            .background(WindowVisibilityReader(visible: $windowVisible))
+    }
+}
+
+private struct WindowVisibilityReader: NSViewRepresentable {
+    @Binding var visible: Bool
+
+    func makeNSView(context: Context) -> ReaderView {
+        let view = ReaderView()
+        view.onChange = { visible = $0 }
+        return view
+    }
+
+    func updateNSView(_ nsView: ReaderView, context: Context) {}
+
+    final class ReaderView: NSView {
+        var onChange: ((Bool) -> Void)?
+
+        override func viewWillMove(toWindow newWindow: NSWindow?) {
+            super.viewWillMove(toWindow: newWindow)
+            let center = NotificationCenter.default
+            center.removeObserver(self)
+            guard let newWindow else { return }
+            center.addObserver(
+                self,
+                selector: #selector(occlusionChanged),
+                name: NSWindow.didChangeOcclusionStateNotification,
+                object: newWindow
+            )
+        }
+
+        @objc private func occlusionChanged() {
+            guard let window else { return }
+            onChange?(window.occlusionState.contains(.visible))
+        }
     }
 }
 

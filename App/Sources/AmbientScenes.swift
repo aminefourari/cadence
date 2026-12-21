@@ -2,8 +2,11 @@ import AVFoundation
 import SwiftUI
 
 // Atmospheric, procedurally drawn backgrounds (rain, fog, snow, city lights).
-// Everything is drawn in one Canvas per frame; `time` comes from the TimelineView
-// in AnimatedBackgroundView, `compact` is the small preview in Preferences.
+// Each scene draws one `SceneLayer` per Canvas; `time` comes from the timelines in
+// AnimatedBackgroundView, `compact` is the small preview in Preferences.
+
+/// The slow, expensive backdrop and the fast, cheap foreground redraw at different rates.
+enum SceneLayer { case scenery, weather }
 
 // MARK: - Shared drawing helpers
 
@@ -172,6 +175,7 @@ private func ridge(width: CGFloat, height: CGFloat, base: CGFloat, amplitude: CG
 struct ForestScene: View {
     enum Weather { case rain, snow }
 
+    let layer: SceneLayer
     let time: Double
     let compact: Bool
     var weather: Weather = .rain
@@ -182,82 +186,83 @@ struct ForestScene: View {
             let snow = weather == .snow
             let density: CGFloat = compact ? 0.3 : 1
 
-            let sky: [Color] = snow
-                ? (light ? [Color(hex: 0xA9B6C8), Color(hex: 0xDCE3EC)] : [Color(hex: 0x0B111D), Color(hex: 0x2B3550)])
-                : (light ? [Color(hex: 0x93A3A4), Color(hex: 0xD3DBD9)] : [Color(hex: 0x0C1417), Color(hex: 0x33444A)])
-            let mist = snow
-                ? (light ? Color(hex: 0xE4E9F0) : Color(hex: 0x56617D))
-                : (light ? Color(hex: 0xDCE3E1) : Color(hex: 0x52656A))
-            let layers: [Color] = snow
-                ? (light
-                    ? [Color(hex: 0x8D9AAE), Color(hex: 0x6C7A90), Color(hex: 0x4A5870), Color(hex: 0x29354A)]
-                    : [Color(hex: 0x29324A), Color(hex: 0x1C243A), Color(hex: 0x111829), Color(hex: 0x080C17)])
-                : (light
-                    ? [Color(hex: 0x82938F), Color(hex: 0x62746F), Color(hex: 0x43544F), Color(hex: 0x24322E)]
-                    : [Color(hex: 0x2A3A3B), Color(hex: 0x1C2A29), Color(hex: 0x111C1A), Color(hex: 0x070E0C)])
-            let snowGround = light ? Color(hex: 0xEEF2F7) : Color(hex: 0x9AA6BE)
+            if layer == .scenery {
+                let sky: [Color] = snow
+                    ? (light ? [Color(hex: 0xA9B6C8), Color(hex: 0xDCE3EC)] : [Color(hex: 0x0B111D), Color(hex: 0x2B3550)])
+                    : (light ? [Color(hex: 0x93A3A4), Color(hex: 0xD3DBD9)] : [Color(hex: 0x0C1417), Color(hex: 0x33444A)])
+                let mist = snow
+                    ? (light ? Color(hex: 0xE4E9F0) : Color(hex: 0x56617D))
+                    : (light ? Color(hex: 0xDCE3E1) : Color(hex: 0x52656A))
+                let layers: [Color] = snow
+                    ? (light
+                        ? [Color(hex: 0x8D9AAE), Color(hex: 0x6C7A90), Color(hex: 0x4A5870), Color(hex: 0x29354A)]
+                        : [Color(hex: 0x29324A), Color(hex: 0x1C243A), Color(hex: 0x111829), Color(hex: 0x080C17)])
+                    : (light
+                        ? [Color(hex: 0x82938F), Color(hex: 0x62746F), Color(hex: 0x43544F), Color(hex: 0x24322E)]
+                        : [Color(hex: 0x2A3A3B), Color(hex: 0x1C2A29), Color(hex: 0x111C1A), Color(hex: 0x070E0C)])
+                let snowGround = light ? Color(hex: 0xEEF2F7) : Color(hex: 0x9AA6BE)
 
-            verticalGradient(&context, rect: CGRect(origin: .zero, size: size), colors: sky)
-            // Moon/sky glow behind the clouds.
-            softLight(
-                &context,
-                center: CGPoint(x: size.width * 0.72, y: size.height * 0.2),
-                radius: max(size.width, size.height) * 0.45,
-                color: snow ? Color(hex: 0xBFD0FF) : Color(hex: 0xC9DAD6),
-                opacity: light ? 0.25 : 0.12
-            )
-
-            let bases: [CGFloat] = [0.6, 0.7, 0.82, 0.97]
-            let treeCounts = [34, 24, 14, 8]
-            for (layerIndex, color) in layers.enumerated() {
-                let base = size.height * bases[layerIndex]
-                let (ground, curve) = ridge(
-                    width: size.width,
-                    height: size.height,
-                    base: base,
-                    amplitude: size.height * 0.012 * CGFloat(layerIndex + 1),
-                    seed: Double(layerIndex)
+                verticalGradient(&context, rect: CGRect(origin: .zero, size: size), colors: sky)
+                // Moon/sky glow behind the clouds.
+                softLight(
+                    &context,
+                    center: CGPoint(x: size.width * 0.72, y: size.height * 0.2),
+                    radius: max(size.width, size.height) * 0.45,
+                    color: snow ? Color(hex: 0xBFD0FF) : Color(hex: 0xC9DAD6),
+                    opacity: light ? 0.25 : 0.12
                 )
-                let scale = size.height * (0.16 + 0.11 * CGFloat(layerIndex))
-                var trees = Path()
-                let count = max(4, Int(CGFloat(treeCounts[layerIndex]) * (compact ? 0.6 : 1)))
-                for tree in 0..<count {
-                    let x = (CGFloat(tree) + rnd(tree, Double(layerIndex) + 0.3) * 0.8) / CGFloat(count) * size.width * 1.08 - size.width * 0.04
-                    let height = scale * (0.55 + 0.6 * rnd(tree, Double(layerIndex) + 0.7))
-                    // Near trees sway a little in the wind.
-                    let sway = CGFloat(sin(time * 0.7 + Double(tree))) * CGFloat(layerIndex) * 0.6
-                    trees.addPath(pine(at: x + sway, base: curve(x) + 4, height: height, width: height * 0.42))
-                }
-                context.fill(trees, with: .color(color))
-                context.fill(ground, with: .color(snow ? snowGround.opacity(0.55 + 0.12 * Double(layerIndex)) : color))
-                if snow {
-                    // Snow-covered ground reads darker toward the viewer.
-                    context.fill(ground, with: .color(color.opacity(0.35)))
-                }
 
-                if layerIndex < layers.count - 1 {
-                    // Atmospheric perspective: each farther layer sits deeper in the fog.
-                    verticalGradient(
-                        &context,
-                        rect: CGRect(x: 0, y: 0, width: size.width, height: size.height),
-                        colors: [mist.opacity(0.05), mist.opacity(light ? 0.32 : 0.24), mist.opacity(0.08)]
+                let bases: [CGFloat] = [0.6, 0.7, 0.82, 0.97]
+                let treeCounts = [34, 24, 14, 8]
+                for (layerIndex, color) in layers.enumerated() {
+                    let base = size.height * bases[layerIndex]
+                    let (ground, curve) = ridge(
+                        width: size.width,
+                        height: size.height,
+                        base: base,
+                        amplitude: size.height * 0.012 * CGFloat(layerIndex + 1),
+                        seed: Double(layerIndex)
                     )
-                    // Drifting fog bank at this layer's tree line.
-                    for wisp in 0..<3 {
-                        let speed = 6 + 4 * Double(rnd(wisp, Double(layerIndex) + 9))
-                        let x = CGFloat(fract(time * speed / Double(size.width * 1.6) + Double(rnd(wisp, Double(layerIndex) + 5)))) * size.width * 1.6 - size.width * 0.3
-                        softLight(
+                    let scale = size.height * (0.16 + 0.11 * CGFloat(layerIndex))
+                    var trees = Path()
+                    let count = max(4, Int(CGFloat(treeCounts[layerIndex]) * (compact ? 0.6 : 1)))
+                    for tree in 0..<count {
+                        let x = (CGFloat(tree) + rnd(tree, Double(layerIndex) + 0.3) * 0.8) / CGFloat(count) * size.width * 1.08 - size.width * 0.04
+                        let height = scale * (0.55 + 0.6 * rnd(tree, Double(layerIndex) + 0.7))
+                        // Near trees sway a little in the wind.
+                        let sway = CGFloat(sin(time * 0.7 + Double(tree))) * CGFloat(layerIndex) * 0.6
+                        trees.addPath(pine(at: x + sway, base: curve(x) + 4, height: height, width: height * 0.42))
+                    }
+                    context.fill(trees, with: .color(color))
+                    context.fill(ground, with: .color(snow ? snowGround.opacity(0.55 + 0.12 * Double(layerIndex)) : color))
+                    if snow {
+                        // Snow-covered ground reads darker toward the viewer.
+                        context.fill(ground, with: .color(color.opacity(0.35)))
+                    }
+
+                    if layerIndex < layers.count - 1 {
+                        // Atmospheric perspective: each farther layer sits deeper in the fog.
+                        verticalGradient(
                             &context,
-                            center: CGPoint(x: x, y: base - size.height * 0.03),
-                            radius: size.width * 0.28,
-                            color: mist,
-                            opacity: light ? 0.3 : 0.18
+                            rect: CGRect(x: 0, y: 0, width: size.width, height: size.height),
+                            colors: [mist.opacity(0.05), mist.opacity(light ? 0.32 : 0.24), mist.opacity(0.08)]
                         )
+                        // Drifting fog bank at this layer's tree line.
+                        for wisp in 0..<3 {
+                            let speed = 6 + 4 * Double(rnd(wisp, Double(layerIndex) + 9))
+                            let x = CGFloat(fract(time * speed / Double(size.width * 1.6) + Double(rnd(wisp, Double(layerIndex) + 5)))) * size.width * 1.6 - size.width * 0.3
+                            softLight(
+                                &context,
+                                center: CGPoint(x: x, y: base - size.height * 0.03),
+                                radius: size.width * 0.28,
+                                color: mist,
+                                opacity: light ? 0.3 : 0.18
+                            )
+                        }
                     }
                 }
-            }
 
-            if snow {
+            } else if snow {
                 let flakes = Int(170 * density)
                 for index in 0..<flakes {
                     let depth = rnd(index, 51)
@@ -298,6 +303,7 @@ struct ForestScene: View {
 // MARK: - Rainy café window
 
 struct CafeRainScene: View {
+    let layer: SceneLayer
     let time: Double
     let compact: Bool
 
@@ -307,26 +313,29 @@ struct CafeRainScene: View {
             let span = max(size.width, size.height)
             let density: CGFloat = compact ? 0.3 : 1
 
-            // The street outside.
-            verticalGradient(
-                &context,
-                rect: CGRect(origin: .zero, size: size),
-                colors: light
-                    ? [Color(hex: 0x7E8A97), Color(hex: 0xA4AEB8), Color(hex: 0x6F7A84)]
-                    : [Color(hex: 0x070B14), Color(hex: 0x141B2A), Color(hex: 0x0B0E15)]
-            )
+            if layer == .scenery {
+                // The street outside.
+                verticalGradient(
+                    &context,
+                    rect: CGRect(origin: .zero, size: size),
+                    colors: light
+                        ? [Color(hex: 0x7E8A97), Color(hex: 0xA4AEB8), Color(hex: 0x6F7A84)]
+                        : [Color(hex: 0x070B14), Color(hex: 0x141B2A), Color(hex: 0x0B0E15)]
+                )
 
-            // Out-of-focus street lights, shop signs and passing cars.
-            let palette = [Color(hex: 0xFFB45E), Color(hex: 0xFFD08A), Color(hex: 0xFF6A50), Color(hex: 0x9CC2FF), Color(hex: 0x7EE0C3)]
-            let lights = Int(44 * (compact ? 0.5 : 1))
-            for index in 0..<lights {
-                let color = palette[index % palette.count]
-                let x = rnd(index, 61) * size.width + CGFloat(sin(time * 0.05 + Double(index))) * 10
-                let y = size.height * (0.28 + 0.5 * rnd(index, 62))
-                let radius = span * (0.03 + 0.07 * rnd(index, 63))
-                let pulse = 0.8 + 0.2 * sin(time * (0.3 + Double(rnd(index, 64))) + Double(index))
-                softLight(&context, center: CGPoint(x: x, y: y), radius: radius, color: color,
-                          opacity: (light ? 0.35 : 0.7) * pulse)
+                // Out-of-focus street lights, shop signs and passing cars.
+                let palette = [Color(hex: 0xFFB45E), Color(hex: 0xFFD08A), Color(hex: 0xFF6A50), Color(hex: 0x9CC2FF), Color(hex: 0x7EE0C3)]
+                let lights = Int(44 * (compact ? 0.5 : 1))
+                for index in 0..<lights {
+                    let color = palette[index % palette.count]
+                    let x = rnd(index, 61) * size.width + CGFloat(sin(time * 0.05 + Double(index))) * 10
+                    let y = size.height * (0.28 + 0.5 * rnd(index, 62))
+                    let radius = span * (0.03 + 0.07 * rnd(index, 63))
+                    let pulse = 0.8 + 0.2 * sin(time * (0.3 + Double(rnd(index, 64))) + Double(index))
+                    softLight(&context, center: CGPoint(x: x, y: y), radius: radius, color: color,
+                              opacity: (light ? 0.35 : 0.7) * pulse)
+                }
+                return
             }
             for car in 0..<3 {
                 let speed = 0.035 + 0.03 * Double(rnd(car, 71))
@@ -425,6 +434,7 @@ struct CafeRainScene: View {
 // MARK: - City in the rain
 
 struct CityRainScene: View {
+    let layer: SceneLayer
     let time: Double
     let compact: Bool
 
@@ -433,70 +443,73 @@ struct CityRainScene: View {
             let light = Theme.isLight
             let density: CGFloat = compact ? 0.3 : 1
 
-            verticalGradient(
-                &context,
-                rect: CGRect(origin: .zero, size: size),
-                colors: light
-                    ? [Color(hex: 0x8C95A8), Color(hex: 0xC4BFC4)]
-                    : [Color(hex: 0x070912), Color(hex: 0x1D1730), Color(hex: 0x3A2534)]
-            )
-            softLight(&context, center: CGPoint(x: size.width * 0.5, y: size.height * 0.85),
-                      radius: size.width * 0.8, color: Color(hex: 0xFF8A5C), opacity: light ? 0.15 : 0.2)
+            if layer == .scenery {
+                verticalGradient(
+                    &context,
+                    rect: CGRect(origin: .zero, size: size),
+                    colors: light
+                        ? [Color(hex: 0x8C95A8), Color(hex: 0xC4BFC4)]
+                        : [Color(hex: 0x070912), Color(hex: 0x1D1730), Color(hex: 0x3A2534)]
+                )
+                softLight(&context, center: CGPoint(x: size.width * 0.5, y: size.height * 0.85),
+                          radius: size.width * 0.8, color: Color(hex: 0xFF8A5C), opacity: light ? 0.15 : 0.2)
 
-            let layers: [(base: CGFloat, color: Color, windowOpacity: Double, count: Int)] = light
-                ? [(0.78, Color(hex: 0x7D8597), 0.25, 26), (0.88, Color(hex: 0x5A6276), 0.4, 18), (1.0, Color(hex: 0x353C4E), 0.55, 11)]
-                : [(0.78, Color(hex: 0x1C1A2E), 0.3, 26), (0.88, Color(hex: 0x121222), 0.42, 18), (1.0, Color(hex: 0x08080F), 0.55, 11)]
-            let mist = light ? Color(hex: 0xD8D6DC) : Color(hex: 0x4A3C55)
-            let windowColors = [Color(hex: 0xFFD08A), Color(hex: 0xFFE7C2), Color(hex: 0x9FC4FF)]
+                let layers: [(base: CGFloat, color: Color, windowOpacity: Double, count: Int)] = light
+                    ? [(0.78, Color(hex: 0x7D8597), 0.25, 26), (0.88, Color(hex: 0x5A6276), 0.4, 18), (1.0, Color(hex: 0x353C4E), 0.55, 11)]
+                    : [(0.78, Color(hex: 0x1C1A2E), 0.3, 26), (0.88, Color(hex: 0x121222), 0.42, 18), (1.0, Color(hex: 0x08080F), 0.55, 11)]
+                let mist = light ? Color(hex: 0xD8D6DC) : Color(hex: 0x4A3C55)
+                let windowColors = [Color(hex: 0xFFD08A), Color(hex: 0xFFE7C2), Color(hex: 0x9FC4FF)]
 
-            for (layerIndex, layer) in layers.enumerated() {
-                let base = size.height * layer.base
-                let count = max(6, Int(CGFloat(layer.count) * (compact ? 0.6 : 1)))
-                let slot = size.width / CGFloat(count)
-                var buildings = Path()
-                var windows: [Path] = Array(repeating: Path(), count: windowColors.count)
-                for building in 0..<count {
-                    let width = slot * (0.75 + 0.5 * rnd(building, Double(layerIndex) + 101))
-                    let x = CGFloat(building) * slot + (slot - width) / 2
-                    let height = size.height * (0.12 + 0.2 * rnd(building, Double(layerIndex) + 102)) * (1 + 0.2 * CGFloat(layerIndex))
-                    let rect = CGRect(x: x, y: base - height, width: width, height: height)
-                    buildings.addRect(rect)
-                    if rnd(building, Double(layerIndex) + 103) > 0.6 {
-                        buildings.addRect(CGRect(x: rect.midX - 1, y: rect.minY - height * 0.12, width: 2, height: height * 0.12))
-                    }
-                    guard !compact || layerIndex == 2 else { continue }
-                    let cell = min(9, max(5, width / 9))
-                    var row = 0
-                    var y = rect.minY + cell
-                    while y < base - cell {
-                        var column = 0
-                        var wx = rect.minX + cell * 0.6
-                        while wx < rect.maxX - cell * 0.6 {
-                            let id = building * 997 + row * 31 + column + layerIndex * 7919
-                            let flicker = fract(time / (40 + 80 * Double(rnd(id, 104))) + Double(rnd(id, 105)))
-                            if rnd(id, 106) > 0.62 && flicker < 0.85 {
-                                windows[id % windowColors.count].addRect(CGRect(x: wx, y: y, width: cell * 0.42, height: cell * 0.55))
-                            }
-                            wx += cell
-                            column += 1
+                for (layerIndex, skyline) in layers.enumerated() {
+                    let base = size.height * skyline.base
+                    let count = max(6, Int(CGFloat(skyline.count) * (compact ? 0.6 : 1)))
+                    let slot = size.width / CGFloat(count)
+                    var buildings = Path()
+                    var windows: [Path] = Array(repeating: Path(), count: windowColors.count)
+                    for building in 0..<count {
+                        let width = slot * (0.75 + 0.5 * rnd(building, Double(layerIndex) + 101))
+                        let x = CGFloat(building) * slot + (slot - width) / 2
+                        let height = size.height * (0.12 + 0.2 * rnd(building, Double(layerIndex) + 102)) * (1 + 0.2 * CGFloat(layerIndex))
+                        let rect = CGRect(x: x, y: base - height, width: width, height: height)
+                        buildings.addRect(rect)
+                        if rnd(building, Double(layerIndex) + 103) > 0.6 {
+                            buildings.addRect(CGRect(x: rect.midX - 1, y: rect.minY - height * 0.12, width: 2, height: height * 0.12))
                         }
-                        y += cell * 1.1
-                        row += 1
+                        guard !compact || layerIndex == 2 else { continue }
+                        let cell = min(9, max(5, width / 9))
+                        var row = 0
+                        var y = rect.minY + cell
+                        while y < base - cell {
+                            var column = 0
+                            var wx = rect.minX + cell * 0.6
+                            while wx < rect.maxX - cell * 0.6 {
+                                let id = building * 997 + row * 31 + column + layerIndex * 7919
+                                let flicker = fract(time / (40 + 80 * Double(rnd(id, 104))) + Double(rnd(id, 105)))
+                                if rnd(id, 106) > 0.62 && flicker < 0.85 {
+                                    windows[id % windowColors.count].addRect(CGRect(x: wx, y: y, width: cell * 0.42, height: cell * 0.55))
+                                }
+                                wx += cell
+                                column += 1
+                            }
+                            y += cell * 1.1
+                            row += 1
+                        }
+                    }
+                    context.fill(buildings, with: .color(skyline.color))
+                    for (index, path) in windows.enumerated() {
+                        context.fill(path, with: .color(windowColors[index].opacity(skyline.windowOpacity)))
+                    }
+                    if layerIndex < layers.count - 1 {
+                        verticalGradient(
+                            &context,
+                            rect: CGRect(origin: .zero, size: size),
+                            colors: [mist.opacity(0.04), mist.opacity(light ? 0.3 : 0.22)]
+                        )
                     }
                 }
-                context.fill(buildings, with: .color(layer.color))
-                for (index, path) in windows.enumerated() {
-                    context.fill(path, with: .color(windowColors[index].opacity(layer.windowOpacity)))
-                }
-                if layerIndex < layers.count - 1 {
-                    verticalGradient(
-                        &context,
-                        rect: CGRect(origin: .zero, size: size),
-                        colors: [mist.opacity(0.04), mist.opacity(light ? 0.3 : 0.22)]
-                    )
-                }
-            }
 
+                return
+            }
             let rain = light ? Color(hex: 0x3B4152) : Color(hex: 0xD8D2E8)
             drawRain(&context, size: size, time: time,
                      layer: RainLayer(count: Int(200 * density), speed: 600, length: 11, width: 0.6, opacity: 0.14, slant: -0.1),
@@ -527,6 +540,7 @@ struct LoopingVideoView: NSViewRepresentable {
 
     func updateNSView(_ view: PlayerView, context: Context) {
         view.play(url)
+        view.setPaused(context.environment.animationsPaused)
     }
 
     final class PlayerView: NSView {
@@ -553,6 +567,10 @@ struct LoopingVideoView: NSViewRepresentable {
             CATransaction.setDisableActions(true)
             playerLayer.frame = bounds
             CATransaction.commit()
+        }
+
+        func setPaused(_ paused: Bool) {
+            if paused { player.pause() } else if player.rate == 0 { player.play() }
         }
 
         func play(_ url: URL) {

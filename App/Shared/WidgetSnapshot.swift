@@ -18,13 +18,22 @@ struct WidgetSnapshot: Codable, Equatable {
     var weekMinutes: Int
     var weeklyTargetMinutes: Int
     var nextBlockTitle: String?
+    // Optional: a snapshot saved by an older version has none of these.
+    /// Length of the current interval.
+    var totalSeconds: Int?
+    /// Focus minutes per day, Monday first.
+    var weekDayMinutes: [Int]?
+    var theme: String?
+    /// `light` or `dark` when set in the app; nil follows the system.
+    var appearance: String?
 
     var isFocus: Bool { phase == "focus" }
 
     static let placeholder = WidgetSnapshot(
         phase: "focus", phaseTitle: "Focus", running: false, endsAt: nil, remainingSeconds: 25 * 60,
         taskTitle: "Draft the API specification", todayMinutes: 75, dailyTargetMinutes: 240,
-        weekMinutes: 410, weeklyTargetMinutes: 1200, nextBlockTitle: "Review the Q4 roadmap"
+        weekMinutes: 410, weeklyTargetMinutes: 1200, nextBlockTitle: "Review the Q4 roadmap",
+        totalSeconds: 25 * 60, weekDayMinutes: [120, 95, 120, 75, 0, 0, 0]
     )
 
     static var fileURL: URL? {

@@ -124,7 +124,16 @@ struct TimerDial: View {
     private let size: CGFloat = 320
     private let ringSize: CGFloat = 272
 
+    @Environment(\.animationsPaused) private var animationsPaused
+
     private var color: Color { timer.phase.accent }
+
+    /// Steps by the minute while the dial can't be seen: redrawing its gradient isn't free.
+    private var ringFraction: Double {
+        guard animationsPaused, timer.totalMs > 0 else { return timer.remainingFraction }
+        let minutes = (Double(timer.remainingMs) / 60_000).rounded(.up)
+        return min(1, minutes * 60_000 / Double(timer.totalMs))
+    }
 
     var body: some View {
         ZStack {
@@ -137,7 +146,7 @@ struct TimerDial: View {
                 .frame(width: ringSize, height: ringSize)
 
             Circle()
-                .trim(from: 0, to: timer.remainingFraction)
+                .trim(from: 0, to: ringFraction)
                 .stroke(
                     AngularGradient(
                         gradient: Gradient(colors: [
@@ -155,14 +164,15 @@ struct TimerDial: View {
                 .frame(width: ringSize, height: ringSize)
                 .rotationEffect(.degrees(-90))
                 .shadow(color: color.opacity(0.45), radius: 8)
-                // The timer publishes once a second; glide across the whole second.
-                .animation(.linear(duration: 1), value: timer.remainingFraction)
+                // Gliding redraws the gradient and shadow every display frame. On long intervals
+                // each second moves the ring about a point or less, so just step it.
+                .animation(timer.running && timer.totalMs >= 10 * 60_000 ? nil : .linear(duration: 1), value: ringFraction)
 
             Circle()
                 .trim(from: 0, to: 0.0025)
                 .stroke(color, style: StrokeStyle(lineWidth: 9, lineCap: .round))
                 .frame(width: ringSize, height: ringSize)
-                .rotationEffect(.degrees(-90 + 360 * timer.remainingFraction))
+                .rotationEffect(.degrees(-90 + 360 * ringFraction))
 
             dialContent
         }
@@ -261,8 +271,7 @@ struct TimerDial: View {
     }
 
     private var breathingGlow: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: !timer.running)) { context in
-            let time = context.date.timeIntervalSinceReferenceDate
+        AmbientTimeline(fps: 10, paused: !timer.running) { time in
             let wave = timer.running ? (sin(time * 1.35) + 1) / 2 : 0.18
             let intensity = 0.55 + wave * 0.45
 
@@ -1152,8 +1161,8 @@ struct BreakRitualCard: View {
 
 private struct BoxBreathingOrb: View {
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: false)) { context in
-            let state = breathingState(at: context.date)
+        AmbientTimeline(fps: 30) { time in
+            let state = breathingState(at: time)
             ZStack {
                 Circle()
                     .fill(Theme.mint.opacity(0.06))
@@ -1182,8 +1191,8 @@ private struct BoxBreathingOrb: View {
         }
     }
 
-    private func breathingState(at date: Date) -> (scale: CGFloat, label: String) {
-        let cycle = date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 16)
+    private func breathingState(at time: Double) -> (scale: CGFloat, label: String) {
+        let cycle = time.truncatingRemainder(dividingBy: 16)
         let phase = Int(cycle / 4)
         let fraction = cycle.truncatingRemainder(dividingBy: 4) / 4
         let eased = fraction * fraction * (3 - 2 * fraction)

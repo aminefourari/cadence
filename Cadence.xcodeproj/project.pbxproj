@@ -14,6 +14,7 @@
 		1752F19C0E2F952586DD62B2 /* CoreClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B4379BE91168428775C7BCE /* CoreClient.swift */; };
 		18D6E2F16EC875DB38E84763 /* ShutdownRitualView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE85E18C6DC7C9DA8A0205E3 /* ShutdownRitualView.swift */; };
 		2B4F0BD0C6F9AF8F6404D679 /* GlobalHotKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4EF462B11C77699A98890B /* GlobalHotKeys.swift */; };
+		2C1B70E7D6886508D653C5BA /* ThemePalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2CCAE09A964514AE028DFB /* ThemePalette.swift */; };
 		2CEF3BBDA5E5E9076D9A5DD3 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1555CAF3601F2878988BA326 /* Updater.swift */; };
 		2EEDA0F7F576C2471D2C3266 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45669D384F729B974A289D76 /* AppModel.swift */; };
 		386C1D2CC33C07F7227B0E00 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13AFE5E871F15F59FBDE29B8 /* WidgetSnapshot.swift */; };
@@ -21,6 +22,7 @@
 		4985E9F46982010C95B3C4F5 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE41CC70363F0052C6AE9D26 /* DesignSystem.swift */; };
 		4FB1322620CC6D38180E1B8B /* CadenceWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 313D3F63F00FF93FC60E0B87 /* CadenceWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		52653A3EF28CDB63EA03349D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDB6F89AF92DAA058A40F2A6 /* Assets.xcassets */; };
+		52D6032288026EE624C9E1B1 /* ThemePalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE2CCAE09A964514AE028DFB /* ThemePalette.swift */; };
 		5B3574FB61EF185B84EA3E9E /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 691D0DA285C7BB1AF85FB6FF /* SidebarView.swift */; };
 		5EE448D43231E694CF7C7245 /* FocusGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E7E1CE608AC20E5AA7E0E /* FocusGuard.swift */; };
 		6066F24DB054CD0884680821 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C2DF62647FB2EE7E4991B89 /* Models.swift */; };
@@ -30,8 +32,10 @@
 		83DFA00547668424683DFA4B /* CadenceWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56DACBEDC182610F4969F0B2 /* CadenceWidget.swift */; };
 		84BABE3353A33DE47C0AF5D7 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121B89E4EFE23929C2C93971 /* NotificationManager.swift */; };
 		8F8ED56F6A63380F0E5A3CE5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB5E2A83D316023BC0ED9779 /* SwiftUI.framework */; };
+		952E4ED8BF2CCBC42B9DC52E /* CadenceWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06192D3FB61380B9C2263F6A /* CadenceWidgetView.swift */; };
 		A8BA3F2092C5D3E7B08863EF /* WeeklyReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B244AEAE2AE0EEB84CC2DFC0 /* WeeklyReviewView.swift */; };
 		AFAF48FE9686835F57FDA383 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13AFE5E871F15F59FBDE29B8 /* WidgetSnapshot.swift */; };
+		B331F58607E2FA0DD3691638 /* MinuteRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4566DB7140CC0ED85279C7 /* MinuteRing.swift */; };
 		B83744832C85093132EE0D3A /* FloatingPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B074DB96750CFA3A0ED089A5 /* FloatingPanels.swift */; };
 		C0C71E00CDDCF3CE5EFDE6A6 /* BraveImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F8CB72D39D16FC8D58ACD7 /* BraveImporter.swift */; };
 		C6A5BE9FC8C08949CE472DF0 /* AmbientScenes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7887A658ECADDE86EBD21DE0 /* AmbientScenes.swift */; };
@@ -39,6 +43,7 @@
 		DC1DBC7C924B34B6F8ABFB61 /* CadenceIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 268C3C3205308B1E615BDB48 /* CadenceIntents.swift */; };
 		E34E2CC2E269DAFBC4645A1B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A5EF390551823810448BA6 /* SettingsView.swift */; };
 		E6C21F4DE08B83B79EB0DFFE /* CadenceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E888B08581711A9E56B581 /* CadenceApp.swift */; };
+		FA00A9AA15829E42336255D1 /* MinuteRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4566DB7140CC0ED85279C7 /* MinuteRing.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +71,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		06192D3FB61380B9C2263F6A /* CadenceWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CadenceWidgetView.swift; sourceTree = "<group>"; };
 		0B25491FFD0EE9EF9C7B51DA /* YouTubePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubePlayer.swift; sourceTree = "<group>"; };
 		0B4379BE91168428775C7BCE /* CoreClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreClient.swift; sourceTree = "<group>"; };
 		121B89E4EFE23929C2C93971 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
@@ -88,6 +94,7 @@
 		7ED8E97E528EA74AE8BC695E /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
 		96A5EF390551823810448BA6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		96B3F33B8A01257B678C0AEE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9B4566DB7140CC0ED85279C7 /* MinuteRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinuteRing.swift; sourceTree = "<group>"; };
 		A15160FDC4EFA23FB7BDABBD /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		AB5E2A83D316023BC0ED9779 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		B074DB96750CFA3A0ED089A5 /* FloatingPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingPanels.swift; sourceTree = "<group>"; };
@@ -100,6 +107,7 @@
 		E4F8CB72D39D16FC8D58ACD7 /* BraveImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BraveImporter.swift; sourceTree = "<group>"; };
 		EE41CC70363F0052C6AE9D26 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		F339D4A1F9DEEB2C1536580D /* CadenceWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CadenceWidget.entitlements; sourceTree = "<group>"; };
+		FE2CCAE09A964514AE028DFB /* ThemePalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePalette.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -120,6 +128,7 @@
 			children = (
 				F339D4A1F9DEEB2C1536580D /* CadenceWidget.entitlements */,
 				56DACBEDC182610F4969F0B2 /* CadenceWidget.swift */,
+				06192D3FB61380B9C2263F6A /* CadenceWidgetView.swift */,
 				96B3F33B8A01257B678C0AEE /* Info.plist */,
 			);
 			path = Widget;
@@ -128,6 +137,8 @@
 		64BE4161EBAE9F4C759EE17F /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				9B4566DB7140CC0ED85279C7 /* MinuteRing.swift */,
+				FE2CCAE09A964514AE028DFB /* ThemePalette.swift */,
 				13AFE5E871F15F59FBDE29B8 /* WidgetSnapshot.swift */,
 			);
 			path = Shared;
@@ -364,6 +375,7 @@
 				6BDEC0B49550046B880DF590 /* HistoryView.swift in Sources */,
 				047CF97BA092A20AD9B34E3D /* IntentionCheckInView.swift in Sources */,
 				669C5DFDFD6066B91B988960 /* MenuBarWidgetView.swift in Sources */,
+				B331F58607E2FA0DD3691638 /* MinuteRing.swift in Sources */,
 				6066F24DB054CD0884680821 /* Models.swift in Sources */,
 				0B996C87B49ED88E6C64F4FC /* MusicView.swift in Sources */,
 				84BABE3353A33DE47C0AF5D7 /* NotificationManager.swift in Sources */,
@@ -372,6 +384,7 @@
 				18D6E2F16EC875DB38E84763 /* ShutdownRitualView.swift in Sources */,
 				5B3574FB61EF185B84EA3E9E /* SidebarView.swift in Sources */,
 				CFFD38AB2C2E4DA807379320 /* TasksView.swift in Sources */,
+				2C1B70E7D6886508D653C5BA /* ThemePalette.swift in Sources */,
 				2CEF3BBDA5E5E9076D9A5DD3 /* Updater.swift in Sources */,
 				A8BA3F2092C5D3E7B08863EF /* WeeklyReviewView.swift in Sources */,
 				AFAF48FE9686835F57FDA383 /* WidgetSnapshot.swift in Sources */,
@@ -384,6 +397,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				83DFA00547668424683DFA4B /* CadenceWidget.swift in Sources */,
+				952E4ED8BF2CCBC42B9DC52E /* CadenceWidgetView.swift in Sources */,
+				FA00A9AA15829E42336255D1 /* MinuteRing.swift in Sources */,
+				52D6032288026EE624C9E1B1 /* ThemePalette.swift in Sources */,
 				386C1D2CC33C07F7227B0E00 /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

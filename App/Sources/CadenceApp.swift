@@ -5,15 +5,17 @@ import SwiftUI
 @main
 struct CadenceApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var model: AppModel
-    @StateObject private var player: YouTubePlayerController
+    // Held, not observed: the model publishes every second, and re-running the scene body
+    // would rebuild the menus and redraw the menu bar item each time.
+    private let model: AppModel
+    private let player: YouTubePlayerController
 
     init() {
         let player = YouTubePlayerController()
         // Built now, not lazily on first render: App Intents need AppModel.shared at launch.
         let model = AppModel(player: player)
-        _player = StateObject(wrappedValue: player)
-        _model = StateObject(wrappedValue: model)
+        self.player = player
+        self.model = model
     }
 
     var body: some Scene {
@@ -48,10 +50,7 @@ struct CadenceApp: App {
             }
 
             CommandMenu("Timer") {
-                Button(model.timer.running ? "Pause Timer" : "Start Timer") {
-                    model.requestTimerToggle()
-                }
-                .keyboardShortcut(.return, modifiers: .command)
+                TimerToggleCommand(state: model.menuBar, action: model.requestTimerToggle)
 
                 Button("Reset Timer") {
                     model.resetTimer()
@@ -76,8 +75,7 @@ struct CadenceApp: App {
 
                 Divider()
 
-                Toggle("Mini Timer", isOn: $model.miniTimerVisible)
-                    .keyboardShortcut("m", modifiers: [.command, .shift])
+                MiniTimerCommand(model: model)
             }
 
             CommandMenu("Navigate") {
@@ -125,16 +123,28 @@ struct CadenceApp: App {
                 .environmentObject(model)
                 .environmentObject(player)
         } label: {
-            HStack(spacing: Theme.s(5)) {
-                Circle()
-                    .fill(model.timer.running ? Theme.accent : Theme.muted)
-                    .frame(width: 5, height: 5)
-                Text(model.timer.formattedRemaining)
-                    .font(Theme.font(11, .medium, design: .monospaced))
-                    .monospacedDigit()
-            }
+            MenuBarLabel(state: model.menuBar)
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+private struct TimerToggleCommand: View {
+    @ObservedObject var state: MenuBarState
+    let action: () -> Void
+
+    var body: some View {
+        Button(state.content.mark == .running ? "Pause Timer" : "Start Timer", action: action)
+            .keyboardShortcut(.return, modifiers: .command)
+    }
+}
+
+private struct MiniTimerCommand: View {
+    @ObservedObject var model: AppModel
+
+    var body: some View {
+        Toggle("Mini Timer", isOn: $model.miniTimerVisible)
+            .keyboardShortcut("m", modifiers: [.command, .shift])
     }
 }
 

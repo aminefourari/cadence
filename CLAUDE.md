@@ -28,6 +28,7 @@ Native macOS focus app: SwiftUI UI + Rust core over a JSON-over-C ABI.
 - `App/Sources/FloatingPanels.swift` — always-on-top mini timer and quick-add field (`NSPanel`s hosting SwiftUI)
 - Away detection: `AppModel.checkAway` (idle via `CGEventSource`) and the sleep observer pause focus back-dated to when the user left; `resumeAfterAway(counting:)` resumes back-dated to count it
 - Weekly goal: core `week.summary`/`goals.setWeekly` (Swift passes the ISO week's day strings); `WeeklyReviewView.swift`
+- `App/Shared/ThemePalette.swift` — theme colors and type, compiled into both the app and the widget
 - Widget: `Widget/` is the `CadenceWidget` app-extension target (sandboxed). The app writes `App/Shared/WidgetSnapshot.swift` into App Group `T7A3N2UXYN.com.amine.cadence`, only when Developer ID signed (ad-hoc builds would trigger a macOS permission prompt; `--share-widget` forces it)
 - `App/Sources/YouTubePlayer.swift` — embedded WKWebView YouTube player; `BraveImporter.swift` — pulls the current video from Brave via osascript
 - `AppModel.focusActivityChanged` — single hook for focus start/stop side effects (music follows timer, `FocusGuard.swift`, Shortcuts)
@@ -39,5 +40,6 @@ Native macOS focus app: SwiftUI UI + Rust core over a JSON-over-C ABI.
 - JSON is camelCase (`#[serde(rename_all = "camelCase", default)]`); enums are snake_case.
 - Persisted structs carry `#[serde(flatten)] extra: Map<String, Value>` so fields from a newer version survive an older process's save. New persisted structs need it too.
 - Every core mutation calls `self.save()`. The state file is shared with `cadence-mcp`: `AppCore::handle` takes a file lock, reloads if the file's mtime changed, and bumps `externalRevision` so the app reloads tasks.
+- Ambient animation goes through `AmbientTimeline` (`DesignSystem.swift`), never `TimelineView(.animation)` or `repeatForever`: those update the window at the display's full rate whatever fps is asked for. It stops when the window is hidden or its tab isn't showing (`\.animationsPaused`).
 - Errors surface in the UI via `AppModel.showToast(..., tint: Theme.amber)`.
 - Debug launch args: `--demo-data`, `--tab=`, `--theme=`, `--show-settings`, `--video=` etc. (see `AppModel.init`).

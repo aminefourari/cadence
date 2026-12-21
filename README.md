@@ -23,7 +23,7 @@ Cadence is deliberately split down the middle: the interface is SwiftUI, while t
 - **Themes** — Dynamic (crisp type, coral light), Cozy (serif warmth, slower rhythm) and Blossom (rose petals, rounded softness), each in light and dark.
 - **Backgrounds** — a photo that follows your theme, animated ambient scenes (rainy forest, rainy café, city rain, snowfall), abstract backgrounds, or a video background.
 - **From anywhere** — global shortcuts that work while another app is in front (⌃⌥Space start/pause, ⌃⌥→ skip, ⌃⌥= +5 min, ⌃⌥N quick-add a task, ⌃⌥M mini timer), a floating always-on-top **mini timer**, a Spotlight-style **quick-add** field, **Open at login**, and `cadence://` links for scripts and launchers (see below).
-- **Desktop widget** — small and medium widgets with the live countdown, today's progress, the weekly goal and what's up next (Developer ID builds; they share data through an App Group).
+- **Desktop widget** — small and medium widgets in the app's theme: a ring with one segment per minute, the live countdown, the current and next task, and your week (Developer ID builds; they share data through an App Group).
 - **Focus modes** — a Focus filter: add Cadence to a macOS Focus to start a focus block and turn on the focus guard when that Focus turns on.
 - **Preferences** — Timer, Automation, Appearance, Notifications, System and Updates panes; every change applies instantly, and changing interval lengths never interrupts the interval in progress.
 - **Menu bar widget** and an **end-of-day shutdown ritual**. On macOS 26 with Apple Intelligence, the ritual also writes a short recap of your day with the on-device model; nothing leaves your Mac.
